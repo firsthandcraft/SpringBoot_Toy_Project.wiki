@@ -6,14 +6,14 @@
 
 <img width="800" alt="스크린샷 2024-04-17 오후 1 44 05" src="https://github.com/firsthandcraft/SpringBoot_Toy_Project/assets/97497153/42515f46-9f16-42d1-9262-bf2fd81e23ae">
 
-1.압축을 풀어놓은 폴더에서 build.gradle 파일 선택 후 open 클릭
+## 1.압축을 풀어놓은 폴더에서 build.gradle 파일 선택 후 open 클릭
 * Open as Project 클릭 후 다른 창이 출력되면 Trust Project 클릭 하면 작업창이 열림
 
 <img width="652" alt="스크린샷 2024-04-17 오후 1 45 12" src="https://github.com/firsthandcraft/SpringBoot_Toy_Project/assets/97497153/b9756143-657b-4ec1-b776-faea9b9c32c2">
 
-## 1. 실행하기
+## 2. 실행하기
 
-### 1-1. 예외)  git 으로 가져왔을 경우
+### 2-1. 예외)  git 으로 가져왔을 경우
 
 - build 폴더와 , .gradle 폴더가 없다. 
 * 폴더의 오른쪽 버튼 open Modul settings - Project -language level 바꾸기
@@ -24,7 +24,7 @@
 * tip2::: build - BuildProject 하면 build폴더 생김
 <img width="386" alt="스크린샷 2024-04-17 오후 2 51 12" src="https://github.com/firsthandcraft/SpringBoot_Toy_Project/assets/97497153/a3cd1f22-cb90-486b-8635-59816c972c81">
 
-### 1-2. run
+### 2-2. run
 왼쪽 상단창에 Edit-Configurations... - addnew -springboot -
 
 <img width="429" alt="스크린샷 2024-04-17 오후 1 46 13" src="https://github.com/firsthandcraft/SpringBoot_Toy_Project/assets/97497153/7b0a412c-f211-4b38-a50e-6bfa4d4b634d">
