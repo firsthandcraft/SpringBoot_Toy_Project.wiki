@@ -1,0 +1,41 @@
+## Member_basic 기준 structure
+
+📦 member
+ ┣ 📂 .gradle # Gradle이 사용하는 폴더 , run 에 필요
+ ┣ 📂 gradle 
+ ┣ 📜 build.gradle # gradle을 통해 빌드 될 수 있도록 설정하는 파일, 프로젝트 기본 설정, 의존성 주입, 플러그인, 레포지토리 설정 등의 정보
+ ┣ 📂 build # gradle 빌드시에 컴파일한 class를 저장하는 폴더
+ ┣ 📂 src 
+ ┃ ┣ 📂 main
+ ┃ ┣ 📂 test # test 폴더
+ ┃ ┃ ┣ 📂 java
+ ┃ ┃ ┃ ┣ 📂 com.example.demo
+ ┃ ┃ ┃ ┃ ┗ 📜 DemoApplicationTests.java
+ ┃ ┃ 📂 main (중요)
+ ┃ ┃ ┣ 📂 java
+ ┃ ┃ ┃ ┣ 📂 com.example.demo
+ ┃ ┃ ┃ ┣ 📂 com.example.demo.controller # 사용자의 요청을 받고 응답해줌
+ ┃ ┃ ┃ ┃ ┗ 📜 HomeController.javaClass # 기능대로 나눔(멤버, 게시판 등등)
+ ┃ ┃ ┃ ┣ 📂 com.example.demo.dto # 데이터를 전달하기 위한 객체
+ ┃ ┃ ┃ ┃ ┗ 📜 MemberDTO.javaClass # 기능대로 나눔(멤버, 게시판 등등)
+ ┃ ┃ ┃ ┣ 📂 com.example.demo.entity # 실제 DB 테이블과 매핑되는 클래스
+ ┃ ┃ ┃ ┃ ┗ 📜 MemberEntity.javaClass # 기능대로 나눔(멤버, 게시판 등등)
+ ┃ ┃ ┃ ┣ 📂 com.example.demo.repository # Entity에 의해 생성된 DB에 접근하는 메소드(ex.findAll(), save())들을 사용하기 위한 인터페이스 // 위에서 엔티티를 선언함으로써 데이터베이스 구조를 만들었다면, 여기에 CRUD를 해주는 기능
+ ┃ ┃ ┃ ┃ ┗ 📜 MemberRepository.javaInterface
+ ┃ ┃ ┃ ┣ 📂 com.example.demo.service #  Repository에서 얻어온 정보를 바탕으로 자바 문법을 이용하여 가공 후 다시 Controller에게 정보를 보내는 곳 // 트렌젝션과 롤백 하는곳
+ ┃ ┃ ┃ ┃ ┗ 📜 MemberService.javaClass # 기능대로 나눔(멤버, 게시판 등등)
+ ┃ ┃ ┃ ┣ 📜  DemoApplication ## 처음 시작 run 때 들어가는 클래스 , 처음 생성시 있는 기본 파일
+ ┃ ┃ ┣ 📂 resources #프론트 있는곳
+ ┃ ┃ ┃ ┣ 📂 static # css, js 파일이 있는곳
+ ┃ ┃ ┃ ┃ ┣ 📂 css
+ ┃ ┃ ┃ ┃ ┣ 📂 js
+ ┃ ┃ ┃ ┣ 📂 templates # html 이 있는곳
+ ┃ ┃ ┃ ┣ 📜  application.properties  애플리케이션의 설정을 정의하는곳 // 데이터베이스 연결, 포트 설정, 로깅 수준 등
+ 
+** Transaction은 데이터베이스 연산을 수행하는 데 있어서 일련의 작업들을 하나의 원자적인 단위로 처리하기 위한 기능
+** 롤백(Rollback)은 데이터베이스 트랜잭션에서 실행된 일련의 작업들을 모두 취소하는 것, 트랜잭션 실행 중에 문제가 발생하여 트랜잭션을 중단하고 이전 상태로 되돌리는 작업을 의미
+** DAO / DTO / VO / ENTITY
+DAO :  Database접근하는 역할을 하는 객체
+DTO : 데이터를 전달하기 위한 객체
+VO : 값 자체 표현하는 객체 , 변하지 않는것
+Entity : 실제 DB 테이블과 매핑되는 클래스 , jpa 사용시
